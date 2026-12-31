@@ -1,470 +1,573 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Surprise For You ❤️</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise For You ❤️</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    min-height: 100vh;
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #100e27, #27172f, #411d3b);
-    color: white;
-    overflow-x: hidden;
-    overflow-y: auto;
-}
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #100e27, #27172f, #411d3b);
+            color: white;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
 
-.stars {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      radial-gradient(2px 2px at 20% 30%, white, transparent),
-      radial-gradient(2px 2px at 70% 20%, #ffd6eb, transparent),
-      radial-gradient(2px 2px at 40% 80%, white, transparent),
-      radial-gradient(2px 2px at 90% 70%, #ffb8dc, transparent),
-      radial-gradient(2px 2px at 15% 90%, white, transparent);
-    background-size: 250px 250px;
-    opacity: 0.6;
-    animation: twinkle 4s infinite alternate;
-}
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(2px 2px at 70% 20%, #ffd6eb, transparent),
+                radial-gradient(2px 2px at 40% 80%, white, transparent),
+                radial-gradient(2px 2px at 90% 70%, #ffb8dc, transparent),
+                radial-gradient(2px 2px at 15% 90%, white, transparent);
+            background-size: 250px 250px;
+            opacity: 0.6;
+            animation: twinkle 4s infinite alternate;
+        }
 
-@keyframes twinkle {
-    from { opacity: 0.25; }
-    to { opacity: 0.8; }
-}
+        @keyframes twinkle {
+            from { opacity: 0.25; }
+            to { opacity: 0.8; }
+        }
 
-.screen {
-    min-height: 100svh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px 16px;
-    position: relative;
-    z-index: 2;
-}
+        .screen {
+            min-height: 100svh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 16px;
+            position: relative;
+            z-index: 2;
+        }
 
-.container {
-    width: 100%;
-    max-width: 650px;
-    text-align: center;
-    padding: 40px 25px;
-    border: 1px solid rgba(255,255,255,0.15);
-    background: rgba(255,255,255,0.07);
-    backdrop-filter: blur(15px);
-    border-radius: 25px;
-    box-shadow: 0 15px 60px rgba(0,0,0,0.3);
-}
+        .container {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+            padding: 40px 25px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            box-shadow: 0 15px 60px rgba(0,0,0,0.3);
+        }
 
-.emoji {
-    font-size: 65px;
-    margin-bottom: 20px;
-    animation: heartbeat 1.5s infinite;
-}
+        .emoji {
+            font-size: 65px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
 
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.12); }
-}
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
 
-.small-text {
-    color: #e7c4d8;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-}
+        .small-text {
+            color: #e7c4d8;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
 
-h1 {
-    font-family: 'Dancing Script', cursive;
-    font-size: clamp(42px, 9vw, 65px);
-    color: #ffd6e9;
-    margin-bottom: 15px;
-}
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(42px, 9vw, 65px);
+            color: #ffd6e9;
+            margin-bottom: 15px;
+        }
 
-.description {
-    color: #e9d9e7;
-    font-size: 15px;
-    line-height: 1.9;
-    margin-bottom: 28px;
-}
+        .description {
+            color: #e9d9e7;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 28px;
+        }
 
-button {
-    border: none;
-    padding: 15px 30px;
-    border-radius: 40px;
-    background: linear-gradient(135deg, #ffb6d5, #e88ebd);
-    color: #381a31;
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-    box-shadow: 0 5px 25px rgba(255,150,200,0.25);
-}
+        button {
+            border: none;
+            padding: 15px 30px;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #ffb6d5, #e88ebd);
+            color: #381a31;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 25px rgba(255,150,200,0.25);
+        }
 
-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 30px rgba(255,150,200,0.5);
-}
+        button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(255,150,200,0.5);
+        }
 
-.hint {
-    margin-top: 20px;
-    color: #c8a9c3;
-    font-size: 11px;
-}
+        .hint {
+            margin-top: 20px;
+            color: #c8a9c3;
+            font-size: 11px;
+        }
 
-#surprise {
-    display: none;
-    animation: appear 1.5s ease;
-}
+        #surprise {
+            display: none;
+            animation: appear 1.5s ease;
+        }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-.year {
-    font-size: clamp(65px, 15vw, 105px);
-    font-weight: 600;
-    color: #ffd0e5;
-    text-shadow: 0 0 30px #ed8dbb;
-    margin: 10px 0;
-}
+        .year {
+            font-size: clamp(65px, 15vw, 105px);
+            font-weight: 600;
+            color: #ffd0e5;
+            text-shadow: 0 0 30px #ed8dbb;
+            margin: 10px 0;
+        }
 
-.message {
-    font-size: 14px;
-    color: #f1e1ee;
-    line-height: 2;
-    margin: 20px auto;
-    max-width: 490px;
-    min-height: 110px;
-}
+        .names {
+            font-family: 'Dancing Script', cursive;
+            color: #ffc5df;
+            font-size: 34px;
+            margin: 22px 0;
+        }
 
-.names {
-    font-family: 'Dancing Script', cursive;
-    color: #ffc5df;
-    font-size: 34px;
-    margin: 22px 0;
-}
+        /* Our personal story section */
 
-.final-note {
-    display: none;
-    margin-top: 25px;
-    padding: 22px;
-    border-radius: 18px;
-    background: rgba(255,190,220,0.1);
-    border: 1px solid rgba(255,190,220,0.25);
-    animation: appear 1s ease;
-}
+        .our-story {
+            margin: 30px auto;
+            padding: 25px 22px;
+            max-width: 540px;
+            text-align: left;
+            background: rgba(255, 190, 220, 0.08);
+            border: 1px solid rgba(255, 190, 220, 0.2);
+            border-radius: 20px;
+            animation: appear 1.5s ease;
+        }
 
-.final-note p {
-    color: #ffe1ee;
-    line-height: 1.9;
-    font-size: 14px;
-}
+        .our-story h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            color: #ffc1dc;
+            text-align: center;
+            margin-bottom: 20px;
+        }
 
-.final-note h2 {
-    font-family: 'Dancing Script', cursive;
-    font-size: 32px;
-    color: #ffc1dc;
-    margin-bottom: 12px;
-}
+        .our-story p {
+            color: #f1e1ee;
+            font-size: 13px;
+            line-height: 2;
+            margin-bottom: 17px;
+        }
 
-.heart {
-    position: fixed;
-    bottom: -30px;
-    pointer-events: none;
-    z-index: 3;
-    animation: floatUp linear forwards;
-}
+        .our-story .highlight {
+            color: #ffd0e5;
+            font-weight: 600;
+        }
 
-@keyframes floatUp {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-    15% { opacity: 0.9; }
-    100% {
-        transform: translateY(-110vh) rotate(40deg);
-        opacity: 0;
-    }
-}
+        /* Final message */
 
-.sparkle {
-    position: fixed;
-    pointer-events: none;
-    z-index: 5;
-    animation: sparkle 1s ease-out forwards;
-}
+        .final-note {
+            display: none;
+            margin-top: 25px;
+            padding: 22px;
+            border-radius: 18px;
+            background: rgba(255,190,220,0.1);
+            border: 1px solid rgba(255,190,220,0.25);
+            animation: appear 1s ease;
+        }
 
-@keyframes sparkle {
-    from { transform: scale(0); opacity: 1; }
-    to { transform: scale(2) translateY(-30px); opacity: 0; }
-}
+        .final-note p {
+            color: #ffe1ee;
+            line-height: 1.9;
+            font-size: 14px;
+        }
 
-.footer {
-    color: #c6a9c1;
-    font-size: 11px;
-    margin-top: 30px;
-}
+        .final-note h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            color: #ffc1dc;
+            margin-bottom: 12px;
+        }
 
-@media(max-width: 480px) {
-    .container {
-        padding: 35px 20px;
-    }
+        /* Floating hearts */
 
-    .description {
-        font-size: 13px;
-    }
-}
-</style>
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            pointer-events: none;
+            z-index: 3;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 0.9; }
+            100% {
+                transform: translateY(-110vh) rotate(40deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle effect */
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            animation: sparkle 1s ease-out forwards;
+        }
+
+        @keyframes sparkle {
+            from {
+                transform: scale(0);
+                opacity: 1;
+            }
+            to {
+                transform: scale(2) translateY(-30px);
+                opacity: 0;
+            }
+        }
+
+        .footer {
+            color: #c6a9c1;
+            font-size: 11px;
+            margin-top: 30px;
+        }
+
+        /* Mobile responsive */
+
+        @media(max-width: 480px) {
+            .container {
+                padding: 35px 20px;
+            }
+
+            .description {
+                font-size: 13px;
+            }
+
+            .our-story {
+                padding: 22px 17px;
+            }
+
+            .our-story p {
+                font-size: 12px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="stars"></div>
+    <div class="stars"></div>
 
-<main class="screen">
+    <main class="screen">
 
-    <!-- FIRST SCREEN -->
-    <section class="container" id="welcome">
+        <!-- FIRST SCREEN -->
 
-        <div class="emoji">💌</div>
+        <section class="container" id="welcome">
 
-        <p class="small-text">A little surprise awaits</p>
+            <div class="emoji">💌</div>
 
-        <h1>Hey, Babyyyyyyyyy...</h1>
+            <p class="small-text">A little surprise awaits</p>
 
-        <p class="description">
-            Before this year ends, I just wanted to make
-            something little and special for you. ❤️
-            <br><br>
-            So, take a little moment and open this.
-        </p>
+            <h1>Hey, Babyyyyyyyyy...</h1>
 
-        <button onclick="openSurprise()">
-            Open Your Surprise 💗
-        </button>
-
-        <p class="hint">P.S. Don't forget to smile! ✨</p>
-
-    </section>
-
-
-    <!-- SECOND SCREEN -->
-    <section class="container" id="surprise">
-
-        <p class="small-text">A new beginning • A special wish</p>
-
-        <h1>Happy New Year</h1>
-
-        <div class="year">2027</div>
-
-        <div class="names">
-             KP ❤️
-        </div>
-
-        <div class="message" id="typing"></div>
-
-        <button onclick="showFinal()" id="finalButton">
-            One Last Thing... 💌
-        </button>
-
-        <div class="final-note" id="finalNote">
-
-            <h2>Just for you ❤️</h2>
-
-            <p>
-                I don't know what this new year has planned,
-                but I genuinely hope it brings you happiness,
-                success, peace and beautiful memories.
+            <p class="description">
+                Before this year ends, I just wanted to make
+                something little and special for you. ❤️
                 <br><br>
-                Keep that beautiful smile always.
-                You deserve all the good things in life.
-                <br><br>
-                And maybe... a little extra happiness
-                whenever you think of me. 😉
-                <br><br>
-                <strong>Happy New Year, Babyyyyyyyyy! ❤️</strong>
+                So, take a little moment and open this.
             </p>
 
-        </div>
+            <button onclick="openSurprise()">
+                Open Your Surprise 💗
+            </button>
 
-        <p class="footer">
-            Made with a little thought and a lot of care ✨
-            <br>
-            — KP
-        </p>
+            <p class="hint">P.S. Don't forget to smile! ✨</p>
 
-    </section>
-
-</main>
+        </section>
 
 
-<script>
+        <!-- SECOND SCREEN -->
 
-// Open the surprise
-function openSurprise() {
+        <section class="container" id="surprise">
 
-    const welcome = document.getElementById("welcome");
-    const surprise = document.getElementById("surprise");
+            <p class="small-text">A new beginning • A special wish</p>
 
-    welcome.style.display = "none";
-    surprise.style.display = "block";
+            <h1>Happy New Year</h1>
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+            <div class="year">2027</div>
 
-    startHearts();
-    startTyping();
-    createFireworks();
-}
+            <div class="names">
+                KP ❤️
+            </div>
 
 
-// Typing animation
-const message = `A new year means new beginnings,
-new memories and new reasons to smile.
+            <!-- OUR LAST YEAR TOGETHER -->
 
-I hope 2027 brings you everything
-your heart wishes for.
+            <div class="our-story">
 
-May every day be filled with laughter,
-every dream find its way to reality,
-and every little moment become a beautiful memory.
+                <h2>Our Last Year Together ❤️</h2>
 
-And most importantly,
-never stop being the wonderful person you are. ❤️`;
+                <p>
+                    Hey Babyyyyyyyyy... ❤️
+                    <br><br>
+                    I don't even know where to start. We have shared so many things together —
+                    random conversations, silly jokes, little fights, laughter and moments
+                    that I will always keep close to my heart.
+                </p>
 
-let index = 0;
+                <p>
+                    Do you remember last New Year's Eve? I was eating grapes under the table
+                    and making a wish. I wished for love, without knowing what was waiting for me.
+                </p>
 
-function startTyping() {
+                <p>
+                    And look at us now. That little wish somehow became you.
+                    You became my boyfriend, but more than that, you became my best friend.
+                </p>
 
-    const typing = document.getElementById("typing");
+                <p>
+                    I never thought that one silly little New Year's tradition would become
+                    such a beautiful memory in my life.
+                </p>
 
-    typing.innerHTML = "";
-    index = 0;
+                <p>
+                    And now, as this year comes to an end, I keep thinking about our last
+                    conversation. It makes me realise how much I miss you.
+                    I miss talking to you, sharing every little thing with you,
+                    laughing with you and having you around.
+                </p>
 
-    function type() {
+                <p>
+                    I miss you a lot — as my best friend and as my cute boyfriend.
+                </p>
 
-        if (index < message.length) {
+                <p>
+                    I don't know what the future holds, but I genuinely want you to be happy.
+                    I hope life gives you everything you've been wishing for.
+                </p>
 
-            typing.innerHTML +=
-                message.charAt(index) === "\n"
-                ? "<br>"
-                : message.charAt(index);
+                <p>
+                    And if there is one thing I want you to know, it's this:
+                </p>
 
-            index++;
+                <p class="highlight">
+                    You are one of the best chapters of my life, and I'll always be grateful
+                    that our paths crossed.
+                </p>
 
-            setTimeout(type, 35);
+                <p>
+                    Happy New Year, my Babyyyyyyyyy. ❤️
+                    <br><br>
+                    Always a little place for you in my heart.
+                    <br><br>
+                    — With love ❤️
+                </p>
+
+            </div>
+
+
+            <!-- ONE LAST THING BUTTON -->
+
+            <button onclick="showFinal()" id="finalButton">
+                One Last Thing... 💌
+            </button>
+
+
+            <!-- FINAL WISH -->
+
+            <div class="final-note" id="finalNote">
+
+                <h2>Just for you ❤️</h2>
+
+                <p>
+                    I don't know what this new year has planned,
+                    but I genuinely hope it brings you happiness,
+                    success, peace and beautiful memories.
+                    <br><br>
+
+                    Keep that beautiful smile always.
+                    You deserve all the good things in life.
+                    <br><br>
+
+                    And maybe... a little extra happiness
+                    whenever you think of me. 😉
+                    <br><br>
+
+                    <strong>Happy New Year, Babyyyyyyyyy! ❤️</strong>
+                </p>
+
+            </div>
+
+
+            <p class="footer">
+                Made with a little thought and a lot of care ✨
+                <br>
+                — With love ❤️
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        // Open the surprise
+
+        function openSurprise() {
+
+            const welcome = document.getElementById("welcome");
+            const surprise = document.getElementById("surprise");
+
+            welcome.style.display = "none";
+            surprise.style.display = "block";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+            startHearts();
+            createFireworks();
         }
-    }
-
-    type();
-}
 
 
-// Floating hearts
-function startHearts() {
+        // Floating hearts
 
-    const symbols = ["❤️", "💕", "💗", "✨", "🌸"];
+        let heartsStarted = false;
 
-    setInterval(() => {
+        function startHearts() {
 
-        const heart = document.createElement("div");
+            if (heartsStarted) return;
 
-        heart.className = "heart";
-        heart.innerHTML =
-            symbols[Math.floor(Math.random() * symbols.length)];
+            heartsStarted = true;
 
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.fontSize = (15 + Math.random() * 20) + "px";
-        heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+            const symbols = ["❤️", "💕", "💗", "✨", "🌸"];
 
-        document.body.appendChild(heart);
+            setInterval(() => {
 
-        setTimeout(() => heart.remove(), 10000);
+                const heart = document.createElement("div");
 
-    }, 500);
-}
+                heart.className = "heart";
 
+                heart.innerHTML =
+                    symbols[Math.floor(Math.random() * symbols.length)];
 
-// Last surprise
-function showFinal() {
+                heart.style.left = Math.random() * 100 + "vw";
 
-    const note = document.getElementById("finalNote");
-    const button = document.getElementById("finalButton");
+                heart.style.fontSize =
+                    (15 + Math.random() * 20) + "px";
 
-    note.style.display = "block";
-    button.style.display = "none";
+                heart.style.animationDuration =
+                    (5 + Math.random() * 5) + "s";
 
-    note.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
+                document.body.appendChild(heart);
 
-    createFireworks();
-}
+                setTimeout(() => heart.remove(), 10000);
+
+            }, 500);
+        }
 
 
-// Small sparkle effect
-document.addEventListener("click", function(e) {
+        // Last surprise
 
-    const sparkle = document.createElement("span");
+        function showFinal() {
 
-    sparkle.className = "sparkle";
-    sparkle.innerHTML = "✨";
+            const note = document.getElementById("finalNote");
+            const button = document.getElementById("finalButton");
 
-    sparkle.style.left = e.clientX + "px";
-    sparkle.style.top = e.clientY + "px";
+            note.style.display = "block";
+            button.style.display = "none";
 
-    document.body.appendChild(sparkle);
+            note.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
 
-    setTimeout(() => sparkle.remove(), 1000);
+            createFireworks();
+        }
 
-});
+
+        // Small sparkle effect on clicking
+
+        document.addEventListener("click", function(e) {
+
+            const sparkle = document.createElement("span");
+
+            sparkle.className = "sparkle";
+            sparkle.innerHTML = "✨";
+
+            sparkle.style.left = e.clientX + "px";
+            sparkle.style.top = e.clientY + "px";
+
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 1000);
+
+        });
 
 
-// Fireworks
-function createFireworks() {
+        // Fireworks effect
 
-    const colors = ["❤️", "✨", "💗", "🌟", "💕"];
+        function createFireworks() {
 
-    for (let i = 0; i < 35; i++) {
+            const colors = ["❤️", "✨", "💗", "🌟", "💕"];
 
-        const particle = document.createElement("div");
+            for (let i = 0; i < 35; i++) {
 
-        particle.className = "sparkle";
-        particle.innerHTML =
-            colors[Math.floor(Math.random() * colors.length)];
+                const particle = document.createElement("div");
 
-        particle.style.left = Math.random() * 100 + "vw";
-        particle.style.top = Math.random() * 80 + "vh";
-        particle.style.fontSize = (15 + Math.random() * 18) + "px";
-        particle.style.animationDuration = (1 + Math.random()) + "s";
+                particle.className = "sparkle";
 
-        document.body.appendChild(particle);
+                particle.innerHTML =
+                    colors[Math.floor(Math.random() * colors.length)];
 
-        setTimeout(() => particle.remove(), 2000);
-    }
-}
+                particle.style.left = Math.random() * 100 + "vw";
+                particle.style.top = Math.random() * 80 + "vh";
 
-</script>
+                particle.style.fontSize =
+                    (15 + Math.random() * 18) + "px";
+
+                particle.style.animationDuration =
+                    (1 + Math.random()) + "s";
+
+                document.body.appendChild(particle);
+
+                setTimeout(() => particle.remove(), 2000);
+            }
+        }
+
+    </script>
 
 </body>
 </html>
