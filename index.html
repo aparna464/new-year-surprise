@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise For You ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #100e27, #27172f, #411d3b);
+    color: white;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, white, transparent),
+      radial-gradient(2px 2px at 70% 20%, #ffd6eb, transparent),
+      radial-gradient(2px 2px at 40% 80%, white, transparent),
+      radial-gradient(2px 2px at 90% 70%, #ffb8dc, transparent),
+      radial-gradient(2px 2px at 15% 90%, white, transparent);
+    background-size: 250px 250px;
+    opacity: 0.6;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.25; }
+    to { opacity: 0.8; }
+}
+
+.screen {
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 16px;
+    position: relative;
+    z-index: 2;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 40px 25px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    box-shadow: 0 15px 60px rgba(0,0,0,0.3);
+}
+
+.emoji {
+    font-size: 65px;
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+.small-text {
+    color: #e7c4d8;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(42px, 9vw, 65px);
+    color: #ffd6e9;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #e9d9e7;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+button {
+    border: none;
+    padding: 15px 30px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #ffb6d5, #e88ebd);
+    color: #381a31;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 25px rgba(255,150,200,0.25);
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(255,150,200,0.5);
+}
+
+.hint {
+    margin-top: 20px;
+    color: #c8a9c3;
+    font-size: 11px;
+}
+
+#surprise {
+    display: none;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.year {
+    font-size: clamp(65px, 15vw, 105px);
+    font-weight: 600;
+    color: #ffd0e5;
+    text-shadow: 0 0 30px #ed8dbb;
+    margin: 10px 0;
+}
+
+.message {
+    font-size: 14px;
+    color: #f1e1ee;
+    line-height: 2;
+    margin: 20px auto;
+    max-width: 490px;
+    min-height: 110px;
+}
+
+.names {
+    font-family: 'Dancing Script', cursive;
+    color: #ffc5df;
+    font-size: 34px;
+    margin: 22px 0;
+}
+
+.final-note {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 18px;
+    background: rgba(255,190,220,0.1);
+    border: 1px solid rgba(255,190,220,0.25);
+    animation: appear 1s ease;
+}
+
+.final-note p {
+    color: #ffe1ee;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.final-note h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: #ffc1dc;
+    margin-bottom: 12px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 3;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.9; }
+    100% {
+        transform: translateY(-110vh) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 5;
+    animation: sparkle 1s ease-out forwards;
+}
+
+@keyframes sparkle {
+    from { transform: scale(0); opacity: 1; }
+    to { transform: scale(2) translateY(-30px); opacity: 0; }
+}
+
+.footer {
+    color: #c6a9c1;
+    font-size: 11px;
+    margin-top: 30px;
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 35px 20px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="screen">
+
+    <!-- FIRST SCREEN -->
+    <section class="container" id="welcome">
+
+        <div class="emoji">💌</div>
+
+        <p class="small-text">A little surprise awaits</p>
+
+        <h1>Hey, Babyyyyyyyyy...</h1>
+
+        <p class="description">
+            Before this year ends, I just wanted to make
+            something little and special for you. ❤️
+            <br><br>
+            So, take a little moment and open this.
+        </p>
+
+        <button onclick="openSurprise()">
+            Open Your Surprise 💗
+        </button>
+
+        <p class="hint">P.S. Don't forget to smile! ✨</p>
+
+    </section>
+
+
+    <!-- SECOND SCREEN -->
+    <section class="container" id="surprise">
+
+        <p class="small-text">A new beginning • A special wish</p>
+
+        <h1>Happy New Year</h1>
+
+        <div class="year">2027</div>
+
+        <div class="names">
+             KP ❤️
+        </div>
+
+        <div class="message" id="typing"></div>
+
+        <button onclick="showFinal()" id="finalButton">
+            One Last Thing... 💌
+        </button>
+
+        <div class="final-note" id="finalNote">
+
+            <h2>Just for you ❤️</h2>
+
+            <p>
+                I don't know what this new year has planned,
+                but I genuinely hope it brings you happiness,
+                success, peace and beautiful memories.
+                <br><br>
+                Keep that beautiful smile always.
+                You deserve all the good things in life.
+                <br><br>
+                And maybe... a little extra happiness
+                whenever you think of me. 😉
+                <br><br>
+                <strong>Happy New Year, Babyyyyyyyyy! ❤️</strong>
+            </p>
+
+        </div>
+
+        <p class="footer">
+            Made with a little thought and a lot of care ✨
+            <br>
+            — KP
+        </p>
+
+    </section>
+
+</main>
+
+
+<script>
+
+// Open the surprise
+function openSurprise() {
+
+    const welcome = document.getElementById("welcome");
+    const surprise = document.getElementById("surprise");
+
+    welcome.style.display = "none";
+    surprise.style.display = "block";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    startHearts();
+    startTyping();
+    createFireworks();
+}
+
+
+// Typing animation
+const message = `A new year means new beginnings,
+new memories and new reasons to smile.
+
+I hope 2027 brings you everything
+your heart wishes for.
+
+May every day be filled with laughter,
+every dream find its way to reality,
+and every little moment become a beautiful memory.
+
+And most importantly,
+never stop being the wonderful person you are. ❤️`;
+
+let index = 0;
+
+function startTyping() {
+
+    const typing = document.getElementById("typing");
+
+    typing.innerHTML = "";
+    index = 0;
+
+    function type() {
+
+        if (index < message.length) {
+
+            typing.innerHTML +=
+                message.charAt(index) === "\n"
+                ? "<br>"
+                : message.charAt(index);
+
+            index++;
+
+            setTimeout(type, 35);
+        }
+    }
+
+    type();
+}
+
+
+// Floating hearts
+function startHearts() {
+
+    const symbols = ["❤️", "💕", "💗", "✨", "🌸"];
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.innerHTML =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+        heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 10000);
+
+    }, 500);
+}
+
+
+// Last surprise
+function showFinal() {
+
+    const note = document.getElementById("finalNote");
+    const button = document.getElementById("finalButton");
+
+    note.style.display = "block";
+    button.style.display = "none";
+
+    note.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    createFireworks();
+}
+
+
+// Small sparkle effect
+document.addEventListener("click", function(e) {
+
+    const sparkle = document.createElement("span");
+
+    sparkle.className = "sparkle";
+    sparkle.innerHTML = "✨";
+
+    sparkle.style.left = e.clientX + "px";
+    sparkle.style.top = e.clientY + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 1000);
+
+});
+
+
+// Fireworks
+function createFireworks() {
+
+    const colors = ["❤️", "✨", "💗", "🌟", "💕"];
+
+    for (let i = 0; i < 35; i++) {
+
+        const particle = document.createElement("div");
+
+        particle.className = "sparkle";
+        particle.innerHTML =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        particle.style.left = Math.random() * 100 + "vw";
+        particle.style.top = Math.random() * 80 + "vh";
+        particle.style.fontSize = (15 + Math.random() * 18) + "px";
+        particle.style.animationDuration = (1 + Math.random()) + "s";
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 2000);
+    }
+}
+
+</script>
+
+</body>
+</html>
